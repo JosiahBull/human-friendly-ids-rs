@@ -24,6 +24,23 @@ mod tests {
     use crate::alphabet::GEN_ALPHABET;
 
     #[test]
+    fn ambiguous_prefixes_are_allowed_inside_the_body() {
+        use rand::{SeedableRng, rngs::StdRng};
+
+        let mut rng = StdRng::seed_from_u64(42);
+        let mut generated = String::new();
+        for _ in 0..64 {
+            let id = Id::new_with_rng(12, &mut rng);
+            let body = id.as_str().get(..11).expect("eleven body characters");
+            assert!(!body.ends_with(['r', 'v']));
+            assert!(!body.contains("rn") && !body.contains("vv"));
+            generated.push_str(body);
+        }
+        assert!(generated.contains('r'));
+        assert!(generated.contains('v'));
+    }
+
+    #[test]
     fn assert_largest_id_is_fixed() {
         let largest = Id::max_length();
         assert_eq!(largest, 838_488_366_986_797_801); // Absurdly large number, but it's fixed.
