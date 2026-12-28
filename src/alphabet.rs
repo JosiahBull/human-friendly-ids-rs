@@ -25,9 +25,10 @@ const CHECK_LOOKUP: [u8; 256] = {
     let mut lookup = [0; 256];
     let mut i = 0;
     while i < CHECK_ALPHABET.len() {
-        if i >= u8::MAX as usize {
-            panic!("Check alphabet is too large for lookup table");
-        }
+        assert!(
+            i < u8::MAX as usize,
+            "Check alphabet is too large for lookup table"
+        );
         lookup[CHECK_ALPHABET[i] as usize] = i as u8;
         i += 1;
     }
